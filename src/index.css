@@ -55,7 +55,7 @@ a {
   position: fixed;
   inset: 0;
 }
-.mapa {
+.app .mapa {
   position: absolute;
   inset: 0;
 }
