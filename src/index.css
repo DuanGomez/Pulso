@@ -807,6 +807,9 @@ a {
   .nota-tiempo {
     display: none;
   }
+  .marcas span:nth-child(even) {
+    display: none;
+  }
   .pestanas {
     display: flex;
     position: absolute;
