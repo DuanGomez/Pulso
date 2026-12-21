@@ -80,10 +80,10 @@ export function Mapa(props: Props) {
         type: 'heatmap',
         source: 'aire',
         paint: {
-          'heatmap-weight': ['interpolate', ['linear'], ['coalesce', ['get', 'pm25'], 0], 0, 0, 60, 1],
-          'heatmap-intensity': 0.9,
+          'heatmap-weight': ['interpolate', ['linear'], ['coalesce', ['get', 'pm25'], 0], 0, 0, 12, 0.35, 37, 0.75, 60, 1],
+          'heatmap-intensity': ['interpolate', ['linear'], ['zoom'], 10, 1.2, 14, 2],
           'heatmap-radius': ['interpolate', ['exponential', 2], ['zoom'], 10, 50, 13, 220, 15, 700],
-          'heatmap-opacity': 0.42,
+          'heatmap-opacity': 0.5,
           'heatmap-color': [
             'interpolate',
             ['linear'],

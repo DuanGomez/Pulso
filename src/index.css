@@ -707,13 +707,16 @@ a {
 }
 
 /* ---------- controles del mapa ---------- */
-.maplibregl-ctrl-top-right {
+.app .maplibregl-ctrl-top-right {
   top: 88px;
   right: 318px;
 }
-.maplibregl-ctrl-bottom-right,
-.maplibregl-ctrl-bottom-left {
+.app .maplibregl-ctrl-bottom-left {
   bottom: 118px;
+}
+.app .maplibregl-ctrl-bottom-right {
+  bottom: 118px;
+  right: 318px;
 }
 .maplibregl-ctrl-group {
   background: var(--panel-solido) !important;
@@ -776,13 +779,14 @@ a {
   .hora {
     margin-left: auto;
   }
-  .maplibregl-ctrl-top-right {
+  .app .maplibregl-ctrl-top-right {
     top: 150px;
     right: 0;
   }
-  .maplibregl-ctrl-bottom-right,
-  .maplibregl-ctrl-bottom-left {
-    bottom: 160px;
+  .app .maplibregl-ctrl-bottom-right,
+  .app .maplibregl-ctrl-bottom-left {
+    bottom: 230px;
+    right: 0;
   }
   .tiempo {
     left: 10px;
