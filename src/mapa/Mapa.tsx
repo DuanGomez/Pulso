@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
-import { Map as MapaML, NavigationControl, type GeoJSONSource, type MapLayerMouseEvent } from 'maplibre-gl';
+import { Map as MapaML, NavigationControl, setWorkerUrl, type GeoJSONSource, type MapLayerMouseEvent } from 'maplibre-gl';
+import urlTrabajador from 'maplibre-gl/dist/maplibre-gl-worker.mjs?url';
 import type { FeatureCollection } from 'geojson';
 import 'maplibre-gl/dist/maplibre-gl.css';
 import type { DatosAire, DatosMetro } from '../tipos';
@@ -36,6 +37,8 @@ interface Props {
   onAire: (codigo: number) => void;
   onLista?: () => void;
 }
+
+setWorkerUrl(urlTrabajador);
 
 const vacio = (): FeatureCollection => ({ type: 'FeatureCollection', features: [] });
 
