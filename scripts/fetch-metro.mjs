@@ -13,12 +13,12 @@ async function query(layer, params) {
   const res = await fetch(url, { headers: { 'User-Agent': 'Pulso/1.0' } });
   if (!res.ok) throw new Error(`${layer}: HTTP ${res.status}`);
   const json = await res.json();
-  if (!json.features?.length) throw new Error(`${layer}: sin datos`);
+  if (!json.features?.length) throw new Error(`${layer}: sin datos ${JSON.stringify(json).slice(0, 300)}`);
   return json;
 }
 
-const lineas = await query(12, { outFields: 'linea,nombre_tra,nombre,estado', geometryPrecision: '6' });
-const estaciones = await query(11, { outFields: 'nombre,linea,estado,tipo_est', geometryPrecision: '6' });
+const lineas = await query(12, { outFields: '*', geometryPrecision: '6' });
+const estaciones = await query(11, { outFields: '*', geometryPrecision: '6' });
 
 await mkdir('data/raw', { recursive: true });
 await writeFile('data/raw/lineas.geojson', JSON.stringify(lineas));
