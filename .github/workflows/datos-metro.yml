@@ -1,0 +1,28 @@
+name: Datos del Metro
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [scripts/fetch-metro.mjs]
+  schedule:
+    - cron: '17 9 * * 1'
+
+permissions:
+  contents: write
+
+jobs:
+  metro:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/fetch-metro.mjs
+      - name: Guardar si cambió
+        run: |
+          git config user.name "pulso-bot"
+          git config user.email "pulso-bot@users.noreply.github.com"
+          git add data/raw
+          git diff --cached --quiet || (git commit -m "chore(datos): actualiza líneas y estaciones del Metro" && git push)
