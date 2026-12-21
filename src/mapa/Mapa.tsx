@@ -179,7 +179,7 @@ export function Mapa(props: Props) {
           'circle-color': '#0b1020',
           'circle-radius': ['interpolate', ['linear'], ['zoom'], 10, 2.6, 16, 7],
           'circle-stroke-color': ['case', ['get', 'sel'], '#ffb547', '#e8ecf4'],
-          'circle-stroke-width': ['case', ['get', 'sel'], 3.5, ['interpolate', ['linear'], ['zoom'], 10, 1.2, 16, 2.5]],
+          'circle-stroke-width': ['interpolate', ['linear'], ['zoom'], 10, ['case', ['get', 'sel'], 3, 1.2], 16, ['case', ['get', 'sel'], 4.5, 2.5]],
         },
       });
       m.addLayer({
