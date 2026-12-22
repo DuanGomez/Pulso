@@ -10,7 +10,20 @@ async function json<T>(url: string): Promise<T> {
 }
 
 export const cargarMetro = () => json<DatosMetro>(`${BASE}data/metro.json`);
-export const cargarAire = () => json<DatosAire>(`${BASE}data/aire.json?t=${Math.floor(Date.now() / 600000)}`);
+// El aire del SIATA lo refresca cada hora la GitHub Action que publica en GitHub Pages (que permite CORS).
+// Desde cualquier otro dominio (p. ej. pages.dev) se lee de ahí y, si falla, de la copia local.
+const AIRE_VIVO = 'https://duangomez.github.io/Pulso/data/aire.json';
+export async function cargarAire(): Promise<DatosAire> {
+  const t = Math.floor(Date.now() / 600000);
+  if (!location.hostname.endsWith('github.io')) {
+    try {
+      return await json<DatosAire>(`${AIRE_VIVO}?t=${t}`);
+    } catch {
+      /* se usa la copia que viene con el despliegue */
+    }
+  }
+  return json<DatosAire>(`${BASE}data/aire.json?t=${t}`);
+}
 
 interface RespuestaClima {
   current: {
