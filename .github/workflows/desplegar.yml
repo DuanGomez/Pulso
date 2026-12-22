@@ -27,6 +27,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Líneas y estaciones del Metro (si falla, se usa la copia guardada)
+        run: node scripts/fetch-metro.mjs || echo "Se usa data/raw guardado"
       - name: Aire del SIATA
         run: node scripts/fetch-aire.mjs
       - run: npm test
